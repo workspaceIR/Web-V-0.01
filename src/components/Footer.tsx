@@ -71,7 +71,7 @@ export const Footer: React.FC<FooterProps> = ({
         <div className="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-dawn-600">
           <span>{footerCopy.rights}</span>
           <span>
-            {footerCopy.studioLocation} · contact@wavelot.tech
+            {footerCopy.studioLocation} · waveiot.tech@gmail.com
           </span>
         </div>
       </div>

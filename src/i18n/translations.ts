@@ -84,8 +84,12 @@ export interface TranslationContent {
     validationError: string;
     successMessage: string;
     addressLabel: string;
-    addressValue: string;
+    addressLines: string[];
     directEmailLabel: string;
+    phoneLabel: string;
+    registrationLabel: string;
+    mapTitle: string;
+    mapCta: string;
   };
   footer: {
     tagline: string;
@@ -120,7 +124,7 @@ export const translations: Record<Language, TranslationContent> = {
       fallbackBody: 'WebGL is disabled in this browser environment.',
     },
     home: {
-      kicker: 'Optical Gaze Hardware · Amsterdam',
+      kicker: 'Optical Gaze Hardware · Tilburg, NL',
       heroTitle: 'Precision eye tracking in calm physical form.',
       heroBody:
         'We are building an unobtrusive desktop eye-tracking instrument in Wave Blue aluminum and Dawn Ash ceramic—designed for human research, accessibility, and natural gaze interaction.',
@@ -165,7 +169,7 @@ export const translations: Record<Language, TranslationContent> = {
       lead: 'We are finalizing hardware testing, optical specifications, and early-access kits for our eye-tracking bar. Full details will be added to this page shortly.',
       constructionNoticeTitle: 'Upcoming release modules',
       constructionNoticeBody:
-        'This section is structured so each hardware spec, SDK resource, and optical benchmark can be published as soon as validation wraps up in Amsterdam.',
+        'This section is structured so each hardware spec, SDK resource, and optical benchmark can be published as soon as validation wraps up in Tilburg.',
       upcomingItems: [
         {
           index: '01.',
@@ -197,11 +201,11 @@ export const translations: Record<Language, TranslationContent> = {
       notifySuccess: 'Recorded. We will notify you once the product page is complete.',
     },
     about: {
-      meta: 'Our Studio · Amsterdam · Eye-Tracking & Optics',
+      meta: 'Our Studio · Tilburg, Netherlands · Eye-Tracking & Optics',
       title: 'Calm instruments for studying human attention.',
-      lead: 'WaveloT.tech is an independent hardware and optics studio based in Amsterdam. We design precision eye-tracking tools that belong naturally on modern desks.',
+      lead: 'Waveiot.tech B.V. is an independent hardware and optics company based in Tilburg, the Netherlands. We design precision eye-tracking tools that belong naturally on modern desks.',
       studioImageAlt:
-        'Designers reviewing Wave Blue and Dawn Ash material samples inside our daylight-filled Amsterdam studio.',
+        'Designers reviewing Wave Blue and Dawn Ash material samples inside our daylight-filled studio.',
       storyTitle: 'Why we build eye trackers',
       storyParagraphs: [
         'Traditional gaze-tracking hardware often looks clinical and intrusive—covered in glossy plastic, bright indicator LEDs, and bulky mounts that change how people naturally behave in front of a screen.',
@@ -229,9 +233,9 @@ export const translations: Record<Language, TranslationContent> = {
         },
       ],
       facts: [
-        { label: 'Studio Base', value: 'Amsterdam, NL' },
+        { label: 'Company Base', value: 'Tilburg, NL' },
         { label: 'Focus Area', value: 'Desktop Eye Tracking' },
-        { label: 'Team Size', value: '6 Optical & Product Engineers' },
+        { label: 'KvK Registration', value: '82284148' },
       ],
       contactTitle: 'Get in touch',
       contactBody:
@@ -245,14 +249,23 @@ export const translations: Record<Language, TranslationContent> = {
       submitLabel: 'Send Message',
       validationError: 'Please complete your name, a valid email address, and a short message.',
       successMessage: 'Thank you for writing. Our studio team will reply within two business days.',
-      addressLabel: 'Studio Address',
-      addressValue: 'Keizersgracht 412, 1016 GC Amsterdam, Netherlands',
-      directEmailLabel: 'Direct Email',
+      addressLabel: 'Post Address',
+      addressLines: [
+        'Waveiot.tech B.V.',
+        'Renkumlaan 117',
+        '5035 EC, Tilburg',
+        'Netherlands, Europe',
+      ],
+      directEmailLabel: 'Email',
+      phoneLabel: 'Phone',
+      registrationLabel: 'KvK & BTW',
+      mapTitle: 'Location · Google Maps',
+      mapCta: 'Open in Google Maps',
     },
     footer: {
       tagline: 'Precision eye-tracking hardware in Wave Blue and Dawn Ash.',
-      studioLocation: 'Amsterdam, The Netherlands',
-      rights: 'WaveloT.tech. All rights reserved.',
+      studioLocation: 'Tilburg, The Netherlands',
+      rights: 'Waveiot.tech B.V. All rights reserved.',
     },
   },
   nl: {
@@ -280,7 +293,7 @@ export const translations: Record<Language, TranslationContent> = {
       fallbackBody: 'WebGL is uitgeschakeld in deze browseromgeving.',
     },
     home: {
-      kicker: 'Optische Eye-Tracking Hardware · Amsterdam',
+      kicker: 'Optische Eye-Tracking Hardware · Tilburg, NL',
       heroTitle: 'Nauwkeurige oogtracking in een rustige fysieke vorm.',
       heroBody:
         'Wij ontwikkelen een onopvallend desktop eye-tracking instrument in Golfblauw aluminium en Licht As keramiek—ontworpen voor onderzoek, toegankelijkheid en natuurlijke interactie.',
@@ -325,7 +338,7 @@ export const translations: Record<Language, TranslationContent> = {
       lead: 'We ronden momenteel de hardwaretests, optische specificaties en vroege testkits voor onze eye-tracker af. Binnenkort voegen we hier alle details toe.',
       constructionNoticeTitle: 'Aankomende onderdelen',
       constructionNoticeBody:
-        'Deze sectie is zo ingericht dat specificaties, SDK-documentatie en meetresultaten direct gepubliceerd kunnen worden zodra de validatie in Amsterdam is afgerond.',
+        'Deze sectie is zo ingericht dat specificaties, SDK-documentatie en meetresultaten direct gepubliceerd kunnen worden zodra de validatie in Tilburg is afgerond.',
       upcomingItems: [
         {
           index: '01.',
@@ -357,11 +370,11 @@ export const translations: Record<Language, TranslationContent> = {
       notifySuccess: 'Genoteerd. We informeren je zodra de productpagina volledig gevuld is.',
     },
     about: {
-      meta: 'Onze Studio · Amsterdam · Eye-Tracking & Optiek',
+      meta: 'Onze Studio · Tilburg, Nederland · Eye-Tracking & Optiek',
       title: 'Rustige instrumenten om menselijke aandacht te meten.',
-      lead: 'WaveloT.tech is een onafhankelijke hardware- en optiekstudio in Amsterdam. Wij ontwerpen nauwkeurige eye-tracking apparatuur die vanzelfsprekend past op moderne werkplekken.',
+      lead: 'Waveiot.tech B.V. is een onafhankelijk hardware- en optiekbedrijf in Tilburg, Nederland. Wij ontwerpen nauwkeurige eye-tracking apparatuur die vanzelfsprekend past op moderne werkplekken.',
       studioImageAlt:
-        'Ontwerpers bekijken Golfblauwe en Licht As materiaalstalen in onze Amsterdamse studio.',
+        'Ontwerpers bekijken Golfblauwe en Licht As materiaalstalen in onze studio.',
       storyTitle: 'Waarom we eye-trackers bouwen',
       storyParagraphs: [
         'Traditionele oogvolgsystemen ogen vaak klinisch en opdringerig—met glanzend plastic, felle lampjes en grote houders die het natuurlijke kijkgedrag voor een scherm beïnvloeden.',
@@ -389,9 +402,9 @@ export const translations: Record<Language, TranslationContent> = {
         },
       ],
       facts: [
-        { label: 'Vestiging', value: 'Amsterdam, NL' },
+        { label: 'Vestiging', value: 'Tilburg, NL' },
         { label: 'Specialisatie', value: 'Desktop Eye-Tracking' },
-        { label: 'Teamomvang', value: '6 Optisch & Productingenieurs' },
+        { label: 'KvK-nummer', value: '82284148' },
       ],
       contactTitle: 'Neem contact op',
       contactBody:
@@ -405,14 +418,23 @@ export const translations: Record<Language, TranslationContent> = {
       submitLabel: 'Verstuur bericht',
       validationError: 'Vul je naam, een geldig e-mailadres en een kort bericht in.',
       successMessage: 'Bedankt voor je bericht. Ons team reageert binnen twee werkdagen.',
-      addressLabel: 'Studioadres',
-      addressValue: 'Keizersgracht 412, 1016 GC Amsterdam, Nederland',
-      directEmailLabel: 'Direct e-mailadres',
+      addressLabel: 'Postadres',
+      addressLines: [
+        'Waveiot.tech B.V.',
+        'Renkumlaan 117',
+        '5035 EC, Tilburg',
+        'Netherlands, Europe',
+      ],
+      directEmailLabel: 'E-mailadres',
+      phoneLabel: 'Telefoon',
+      registrationLabel: 'KvK & BTW',
+      mapTitle: 'Locatie · Google Maps',
+      mapCta: 'Open in Google Maps',
     },
     footer: {
       tagline: 'Nauwkeurige eye-tracking hardware in Golfblauw en Licht As.',
-      studioLocation: 'Amsterdam, Nederland',
-      rights: 'WaveloT.tech. Alle rechten voorbehouden.',
+      studioLocation: 'Tilburg, Nederland',
+      rights: 'Waveiot.tech B.V. Alle rechten voorbehouden.',
     },
   },
 };

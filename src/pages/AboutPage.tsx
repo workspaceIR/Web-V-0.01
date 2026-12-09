@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { CheckCircle2 } from 'lucide-react';
+import { CheckCircle2, ExternalLink, MapPin } from 'lucide-react';
 import { TranslationContent } from '../i18n/translations';
 import { ResilientImage } from '../components/ResilientImage';
 
@@ -52,7 +52,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ copy }) => {
             src={STUDIO_IMAGE}
             alt={copy.studioImageAlt}
             aspectClassName="aspect-[16/9]"
-            fallbackTitle="WaveloT.tech · Amsterdam"
+            fallbackTitle="Waveiot.tech B.V. · Tilburg"
             className="w-full aspect-[16/9] max-h-[540px] object-cover block"
           />
         </div>
@@ -130,13 +130,104 @@ export const AboutPage: React.FC<AboutPageProps> = ({ copy }) => {
             <dl className="space-y-4 pt-4 border-t border-dawn-300 text-sm">
               <div>
                 <dt className="text-xs text-dawn-600">{copy.addressLabel}</dt>
-                <dd className="text-dawn-900 font-medium mt-0.5">{copy.addressValue}</dd>
+                <dd className="text-dawn-900 font-medium mt-1 space-y-0.5 leading-snug">
+                  {copy.addressLines.map((line) => (
+                    <span key={line} className="block">
+                      {line}
+                    </span>
+                  ))}
+                </dd>
               </div>
               <div>
                 <dt className="text-xs text-dawn-600">{copy.directEmailLabel}</dt>
-                <dd className="text-wave-700 font-medium mt-0.5">contact@wavelot.tech</dd>
+                <dd className="text-wave-700 font-medium mt-0.5">
+                  <a
+                    href="mailto:waveiot.tech@gmail.com"
+                    className="hover:underline underline-offset-4"
+                  >
+                    waveiot.tech@gmail.com
+                  </a>
+                </dd>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <dt className="text-xs text-dawn-600">{copy.phoneLabel}</dt>
+                  <dd className="text-dawn-900 font-medium mt-0.5 tabular-nums">
+                    <a
+                      href="tel:+31647200179"
+                      className="hover:text-wave-700 transition-colors"
+                    >
+                      +31647200179
+                    </a>
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-xs text-dawn-600">{copy.registrationLabel}</dt>
+                  <dd className="text-dawn-900 font-medium mt-0.5 tabular-nums">
+                    KvK: 82284148 · BTW: 862410897B01
+                  </dd>
+                </div>
               </div>
             </dl>
+
+            {/* Google Maps Location Corner Card */}
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Renkumlaan+117%2C+5035+EC+Tilburg%2C+Netherlands"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group block rounded-xl border border-dawn-300 bg-dawn-50 overflow-hidden hover:border-wave-700 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wave-700"
+            >
+              <div className="relative h-36 bg-dawn-200 overflow-hidden">
+                <svg
+                  viewBox="0 0 400 160"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                  className="w-full h-full object-cover"
+                >
+                  <rect width="400" height="160" fill="#EDF1F5" />
+                  <path
+                    d="M0 36 H400 M0 82 H400 M0 128 H400 M58 0 V160 M142 0 V160 M236 0 V160 M328 0 V160"
+                    stroke="#DCE3EC"
+                    strokeWidth="2"
+                  />
+                  <path
+                    d="M-10 112 Q115 95 200 78 T410 42"
+                    stroke="#C8DAE8"
+                    strokeWidth="6"
+                    strokeLinecap="round"
+                  />
+                  <path
+                    d="M126 0 Q158 78 214 160"
+                    stroke="#FFFFFF"
+                    strokeWidth="5"
+                  />
+                  <path
+                    d="M28 140 L175 68 L372 118"
+                    stroke="#FFFFFF"
+                    strokeWidth="3.5"
+                  />
+                  <circle cx="200" cy="78" r="24" fill="#1D5B8C" fillOpacity="0.12" />
+                  <circle cx="200" cy="78" r="8" fill="#1D5B8C" />
+                  <circle cx="200" cy="78" r="3" fill="#FFFFFF" />
+                </svg>
+
+                <div className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-md bg-white/95 border border-dawn-300 px-2.5 py-1 text-xs font-medium text-dawn-900">
+                  <MapPin className="w-3.5 h-3.5 text-wave-700 shrink-0" aria-hidden="true" />
+                  <span>{copy.mapTitle}</span>
+                </div>
+              </div>
+
+              <div className="px-4 py-3 flex items-center justify-between gap-3 border-t border-dawn-200 bg-white">
+                <span className="text-xs text-dawn-700 truncate">
+                  Renkumlaan 117, 5035 EC Tilburg
+                </span>
+                <span className="inline-flex items-center gap-1 text-xs font-medium text-wave-700 group-hover:text-wave-900 whitespace-nowrap shrink-0">
+                  <span>{copy.mapCta}</span>
+                  <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                </span>
+              </div>
+            </a>
           </div>
 
           <div className="lg:col-span-7">
