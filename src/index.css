@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Wave Blue (Wave Abi) Accent Palette */
+  --color-wave-900: #10324f;
+  --color-wave-800: #16466d;
+  --color-wave-700: #1d5b8c;
+  --color-wave-600: #2b71a8;
+  --color-wave-200: #c8dae8;
+  --color-wave-100: #e6eff6;
+  --color-wave-50: #f2f7fb;
+
+  /* Dawn Ash (Ashe / Shafaq Roshan) Neutral Canvas */
+  --color-dawn-50: #fcfdfe;
+  --color-dawn-100: #f6f7f9;
+  --color-dawn-200: #edf1f5;
+  --color-dawn-300: #dce3ec;
+  --color-dawn-400: #b8c4d1;
+  --color-dawn-600: #556677;
+  --color-dawn-700: #394857;
+  --color-dawn-900: #111c28;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-dawn-100);
+    color: var(--color-dawn-900);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+}
+
+.headline-balance {
+  text-wrap: balance;
+}
